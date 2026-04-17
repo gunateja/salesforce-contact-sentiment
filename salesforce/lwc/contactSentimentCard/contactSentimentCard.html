@@ -1,0 +1,111 @@
+<template>
+    <lightning-card title="AI Sentiment Analysis" icon-name="custom:custom62">
+        <!-- Loading State -->
+        <template if:true={isLoading}>
+            <div class="slds-p-around_medium slds-align_absolute-center">
+                <lightning-spinner alternative-text="Loading sentiment data..." size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <!-- Error State -->
+        <template if:true={hasError}>
+            <div class="slds-p-around_medium">
+                <div class="slds-notify slds-notify_alert slds-alert_warning" role="alert">
+                    <lightning-icon icon-name="utility:warning" size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                    <span>Unable to load sentiment data. Please refresh.</span>
+                </div>
+            </div>
+        </template>
+
+        <!-- Main Content -->
+        <template if:false={isLoading}>
+            <template if:false={hasError}>
+                <div class="slds-p-around_medium">
+
+                    <!-- Sentiment Score Header -->
+                    <div class="sentiment-header slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_medium">
+                        <div class="slds-col">
+                            <div class="score-display">
+                                <span class="sentiment-emoji">{sentimentEmoji}</span>
+                                <span class="score-value" style={`color: ${gaugeColor}`}>
+                                    {scoreDisplayValue}
+                                </span>
+                                <span class="score-unit">/100</span>
+                            </div>
+                        </div>
+                        <div class="slds-col">
+                            <span class={labelBadgeClass}>{sentimentLabel}</span>
+                        </div>
+                    </div>
+
+                    <!-- Sentiment Gauge Bar -->
+                    <div class="gauge-container slds-m-bottom_medium">
+                        <div class="gauge-bar" style={gaugeGradientStyle}></div>
+                        <div class="gauge-labels slds-grid slds-grid_align-spread slds-m-top_xx-small">
+                            <span class="gauge-label-text">Very Negative</span>
+                            <span class="gauge-label-text">Neutral</span>
+                            <span class="gauge-label-text">Very Positive</span>
+                        </div>
+                    </div>
+
+                    <!-- Summary -->
+                    <template if:true={hasData}>
+                        <div class="summary-section slds-m-bottom_medium">
+                            <h3 class="section-title slds-m-bottom_x-small">
+                                <lightning-icon icon-name="utility:comments" size="xx-small" class="slds-m-right_xx-small"></lightning-icon>
+                                AI Summary
+                            </h3>
+                            <p class="summary-text">{sentimentSummary}</p>
+                        </div>
+                    </template>
+
+                    <!-- Metrics Row -->
+                    <div class="metrics-row slds-grid slds-wrap slds-gutters_x-small slds-m-bottom_small">
+                        <div class="slds-col slds-size_1-of-3">
+                            <div class="metric-card">
+                                <div class="metric-value">{communicationsCount}</div>
+                                <div class="metric-label">Messages Analyzed</div>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-3">
+                            <div class="metric-card">
+                                <div class={riskIndicator.class}>
+                                    <lightning-icon icon-name={riskIndicator.icon} size="xx-small"></lightning-icon>
+                                    <span class="slds-m-left_xx-small">{riskIndicator.label}</span>
+                                </div>
+                                <div class="metric-label">Risk Level</div>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-3">
+                            <div class="metric-card">
+                                <div class="metric-value metric-date">{lastAnalysis}</div>
+                                <div class="metric-label">Last Analyzed</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Not Analyzed State -->
+                    <template if:false={hasData}>
+                        <div class="not-analyzed slds-align_absolute-center slds-p-around_medium">
+                            <div class="slds-text-align_center">
+                                <lightning-icon icon-name="utility:sentiment_neutral" size="large" class="slds-m-bottom_small"></lightning-icon>
+                                <p class="slds-text-body_regular slds-text-color_weak">
+                                    Sentiment analysis has not been performed for this contact yet.
+                                </p>
+                                <p class="slds-text-body_small slds-text-color_weak slds-m-top_x-small">
+                                    Trigger analysis via the Sentiment API or scheduled job.
+                                </p>
+                            </div>
+                        </div>
+                    </template>
+
+                </div>
+            </template>
+        </template>
+
+        <!-- Footer -->
+        <div slot="footer" class="slds-text-body_small slds-text-color_weak">
+            Powered by GraphRAG + GPT-4o | ArangoDB
+        </div>
+    </lightning-card>
+</template>

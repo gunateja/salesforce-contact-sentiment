@@ -1,0 +1,167 @@
+/* ───────────────────────────────────────────────────────────────
+   Contact Sentiment Card — Styles
+   ─────────────────────────────────────────────────────────────── */
+
+/* Score Display */
+.score-display {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+}
+
+.sentiment-emoji {
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.score-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.score-unit {
+    font-size: 0.875rem;
+    color: #94a3b8;
+    font-weight: 400;
+}
+
+/* Sentiment Badge */
+.sentiment-badge {
+    display: inline-block;
+    padding: 4px 16px;
+    border-radius: 9999px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.badge-positive {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.badge-negative {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+.badge-mixed {
+    background-color: #fef3c7;
+    color: #b45309;
+}
+
+.badge-neutral {
+    background-color: #e2e8f0;
+    color: #475569;
+}
+
+.badge-default {
+    background-color: #f1f5f9;
+    color: #64748b;
+}
+
+/* Gauge */
+.gauge-container {
+    width: 100%;
+}
+
+.gauge-bar {
+    width: 100%;
+    transition: background 0.5s ease;
+}
+
+.gauge-label-text {
+    font-size: 0.6875rem;
+    color: #94a3b8;
+}
+
+/* Summary */
+.section-title {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #475569;
+    display: flex;
+    align-items: center;
+}
+
+.summary-text {
+    font-size: 0.875rem;
+    color: #334155;
+    line-height: 1.6;
+    background-color: #f8fafc;
+    padding: 12px 16px;
+    border-radius: 8px;
+    border-left: 3px solid #6366f1;
+}
+
+/* Metrics */
+.metric-card {
+    text-align: center;
+    padding: 12px 8px;
+    background: #f8fafc;
+    border-radius: 8px;
+}
+
+.metric-value {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.metric-date {
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.metric-label {
+    font-size: 0.6875rem;
+    color: #94a3b8;
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Risk Indicators */
+.risk-low {
+    color: #22c55e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.8125rem;
+}
+
+.risk-medium {
+    color: #f59e0b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.8125rem;
+}
+
+.risk-high {
+    color: #ef4444;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.8125rem;
+}
+
+.risk-unknown {
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.8125rem;
+}
+
+/* Not Analyzed State */
+.not-analyzed {
+    min-height: 120px;
+    flex-direction: column;
+}

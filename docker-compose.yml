@@ -1,0 +1,48 @@
+version: "3.9"
+
+services:
+  # ─── ArangoDB ───────────────────────────────────────────────
+  arangodb:
+    image: arangodb:3.12
+    container_name: sentiment-arangodb
+    environment:
+      ARANGO_ROOT_PASSWORD: ${ARANGO_ROOT_PASSWORD:-sentiment_root_2024}
+    ports:
+      - "8529:8529"
+    volumes:
+      - arangodb_data:/var/lib/arangodb3
+      - arangodb_apps:/var/lib/arangodb3-apps
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8529/_api/version"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - sentiment-net
+
+  # ─── FastAPI Backend ────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: sentiment-backend
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    depends_on:
+      arangodb:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app
+    networks:
+      - sentiment-net
+    restart: unless-stopped
+
+volumes:
+  arangodb_data:
+  arangodb_apps:
+
+networks:
+  sentiment-net:
+    driver: bridge

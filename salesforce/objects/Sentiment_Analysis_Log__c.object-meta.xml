@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Sentiment Analysis Log</label>
+    <pluralLabel>Sentiment Analysis Logs</pluralLabel>
+    <nameField>
+        <label>Log Number</label>
+        <type>AutoNumber</type>
+        <displayFormat>SAL-{0000}</displayFormat>
+    </nameField>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <sharingModel>ReadWrite</sharingModel>
+    <description>Audit trail for sentiment analysis runs. Each record represents one analysis execution for a Contact.</description>
+
+    <!-- Fields -->
+    <fields>
+        <fullName>Contact__c</fullName>
+        <label>Contact</label>
+        <type>Lookup</type>
+        <referenceTo>Contact</referenceTo>
+        <relationshipName>Sentiment_Analysis_Logs</relationshipName>
+        <required>true</required>
+    </fields>
+
+    <fields>
+        <fullName>Analysis_Date__c</fullName>
+        <label>Analysis Date</label>
+        <type>DateTime</type>
+        <required>true</required>
+    </fields>
+
+    <fields>
+        <fullName>Score__c</fullName>
+        <label>Sentiment Score</label>
+        <type>Number</type>
+        <precision>5</precision>
+        <scale>2</scale>
+        <description>Score from -1.00 (very negative) to 1.00 (very positive)</description>
+    </fields>
+
+    <fields>
+        <fullName>Label__c</fullName>
+        <label>Sentiment Label</label>
+        <type>Text</type>
+        <length>50</length>
+    </fields>
+
+    <fields>
+        <fullName>Summary__c</fullName>
+        <label>Summary</label>
+        <type>LongTextArea</type>
+        <length>131072</length>
+        <visibleLines>5</visibleLines>
+    </fields>
+
+    <fields>
+        <fullName>Chunks_Analyzed__c</fullName>
+        <label>Chunks Analyzed</label>
+        <type>Number</type>
+        <precision>10</precision>
+        <scale>0</scale>
+    </fields>
+
+    <fields>
+        <fullName>Model_Used__c</fullName>
+        <label>Model Used</label>
+        <type>Text</type>
+        <length>100</length>
+        <description>AI model used for analysis (e.g., gpt-4o)</description>
+    </fields>
+</CustomObject>
